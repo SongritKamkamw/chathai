@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก - Green World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-image: url('https://source.unsplash.com/random/1600x900/?jungle,leaves,plant');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .register-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            width: 420px;
+            max-width: 90%;
+        }
+        .register-container h2 { color: #2e7d32; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <h2>📝 สร้างบัญชีใหม่</h2>
+        <p style="margin-bottom: 25px;">กรอกข้อมูลเพื่อเข้าร่วมเป็นส่วนหนึ่งกับเรา</p>
+        
+        <input type="text" id="reg-username" placeholder="ตั้งชื่อผู้ใช้งาน (Username)" required>
+        <input type="email" id="reg-email" placeholder="อีเมล (Email)" required>
+        <input type="password" id="reg-pass" placeholder="รหัสผ่าน (Password)" required>
+        <input type="password" id="reg-confirm-pass" placeholder="ยืนยันรหัสผ่านอีกครั้ง" required>
+        
+        <button class="btn" onclick="register()" style="width: 100%; margin-top: 15px;">สมัครสมาชิก</button>
+
+        <div style="margin-top: 20px; font-size: 14px;">
+            มีบัญชีอยู่แล้ว? <a href="index.html" style="color: #2e7d32; font-weight: bold; text-decoration: none;">เข้าสู่ระบบที่นี่</a>
+        </div>
+    </div>
+
+    <script>
+        function register() {
+            let user = document.getElementById('reg-username').value;
+            let pass = document.getElementById('reg-pass').value;
+            let confirmPass = document.getElementById('reg-confirm-pass').value;
+
+           
+            if(user === "" || pass === "" || confirmPass === "") {
+                alert("กรุณากรอกข้อมูลให้ครบทุกช่องครับ!");
+                return;
+            }
+
+            
+            if(pass !== confirmPass) {
+                alert("รหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้งครับ");
+                return;
+            }
+
+            
+            alert("🎉 สมัครสมาชิกสำเร็จ! \nยินดีต้อนรับคุณ " + user + "\nกรุณาเข้าสู่ระบบเพื่อใช้งาน");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - Green World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-image: url(https://i.pinimg.com/1200x/39/ca/2f/39ca2f5033e551504462e41b078e17b3.jpg);
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px); 
+        }
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            text-align: center;
+            width: 380px;
+            max-width: 90%;
+        }
+        
+        .social-btn {
+            display: block; 
+            padding: 10px;
+            margin: 8px 0;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+        .social-btn:hover {
+            opacity: 0.9;
+        }
+        .facebook-btn { background-color: #1877F2; }
+        .google-btn { background-color: #DB4437; }
+        .instagram-btn { background-color: #E1306C; }
+
+        .register-link { margin-top: 25px; font-size: 15px; }
+        .register-link a { color: #2e7d32; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2 style="color: #2e7d32; font-size: 32px; margin-bottom: 5px;">🌱 Green World</h2>
+        <p style="color: #555; margin-bottom: 30px;">ล็อกอินเพื่อร่วมสร้างโลกสีเขียว</p>
+        
+        <input type="text" id="username" placeholder="ชื่อผู้ใช้งาน">
+        <input type="password" id="password" placeholder="รหัสผ่าน">
+        
+        <button class="btn" onclick="login()" style="width: 100%; margin-top: 15px;">เข้าสู่ระบบ</button>
+
+        <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 20px;">
+            <p style="color: #555; font-size: 15px; margin-bottom: 10px;">หรือเข้าสู่ระบบด้วย:</p>
+            
+            <a href="https://www.facebook.com/" target="_blank" class="social-btn facebook-btn">
+                เข้าสู่ระบบด้วย Facebook
+            </a>
+            
+            <a href="https://www.google.com/" target="_blank" class="social-btn google-btn">
+                เข้าสู่ระบบด้วย Google
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank" class="social-btn instagram-btn">
+                เข้าสู่ระบบด้วย Instagram
+            </a>
+        </div>
+        <div class="register-link">
+            ยังไม่มีบัญชีผู้ใช้? <a href="register.html">สมัครสมาชิกใหม่ที่นี่</a>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            
+            alert("ยินดีต้อนรับสู่ Green World!");
+            window.location.href = "why_green.html"; 
+        }
+    </script>
+</body>
+</html>

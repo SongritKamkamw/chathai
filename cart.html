@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้าและการชำระเงิน - Green World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+       
+        .cart-checkout-layout {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        
+        .cart-section { 
+            flex: 2; 
+            min-width: 350px;
+            padding: 25px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        
+        .checkout-form-summary { 
+            flex: 1; 
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .address-section, .payment-section, .summary-section {
+            padding: 25px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .address-section h3, .payment-section h3 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+
+        
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .cart-table th, .cart-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-table th {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        .cart-table td input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .cart-table button {
+            background: none;
+            border: none;
+            color: red;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .no-items {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        
+        input[type="text"], input[type="tel"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+       
+        .payment-option {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .payment-option:hover {
+            border-color: #4caf50;
+        }
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .total-price {
+            font-size: 28px;
+            color: #4caf50;
+            font-weight: bold;
+            margin-top: 15px;
+            text-align: right;
+        }
+
+       
+        #payment-details-box {
+            border: 1px solid #c8e6c9; 
+            background-color: #e8f5e9; 
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none; 
+        }
+        .qr-code-placeholder {
+            width: 150px; 
+            height: 150px; 
+            background-color: #ccc; 
+            border: 1px dashed #777; 
+            margin: 10px auto; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            text-align: center;
+        }
+        .card-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .card-input-group input {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="home.html" class="logo">🌱 Green World Shop</a>
+        <nav>
+            <a href="why_green.html">ทำไมต้องรักษ์โลก?</a>
+            <a href="home.html">หน้าหลัก</a>
+            <a href="cart.html">ตะกร้าสินค้า</a>
+            <a href="order_history.html">ประวัติคำสั่งซื้อ</a>
+            <a href="contact.html">ติดต่อเรา</a>
+            <a href="index.html">ออกจากระบบ</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1>🛒 ตะกร้าสินค้าและการชำระเงิน</h1>
+        
+        <div class="cart-checkout-layout">
+            
+            <div class="cart-section">
+                <h3>รายการสินค้าในตะกร้า</h3>
+                <div id="cart-items-container">
+                    </div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <a href="home.html" class="btn" style="background-color: #777;">&larr; เลือกซื้อสินค้าต่อ</a>
+                </div>
+            </div>
+
+            <div class="checkout-form-summary">
+                
+                <div class="address-section">
+                    <h3>1. ที่อยู่สำหรับจัดส่ง</h3>
+                    <form id="address-form">
+                        <input type="text" id="name" placeholder="ชื่อ-นามสกุล" required>
+                        <input type="email" id="email" placeholder="อีเมล (สำหรับรับใบเสร็จ/การแจ้งเตือน)" required>
+                        <input type="tel" id="tel" placeholder="เบอร์โทรศัพท์" required>
+                        <textarea id="address" rows="3" placeholder="ที่อยู่ (บ้านเลขที่, ถนน, ตำบล, อำเภอ, จังหวัด, รหัสไปรษณีย์)" required></textarea>
+                    </form>
+                </div>
+
+                <div class="payment-section">
+                    <h3>2. วิธีการชำระเงิน</h3>
+                    <div class="payment-options" onchange="showPaymentDetails()">
+                        
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="QR Code/Transfer" required>
+                            สแกน QR Code/โอนเงิน
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="Debit/Credit Card" required>
+                            บัตรเดบิต/เครดิต
+                        </label>
+                        
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="Cash on Delivery (COD)" required>
+                            เก็บเงินปลายทาง (COD)
+                        </label>
+                    </div>
+
+                    <div id="payment-details-box">
+                        </div>
+                </div>
+
+                <div class="summary-section">
+                    <h3>3. สรุปยอดชำระ</h3>
+                    <div id="checkout-summary">
+                        </div>
+                    
+                    <div class="total-price">
+                        รวมสุทธิ: <span id="checkout-grand-total">0 บาท</span>
+                    </div>
+                    
+                    <button class="btn" style="width: 100%; margin-top: 20px;" onclick="placeOrder()">
+                        ยืนยันคำสั่งซื้อ
+                    </button>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2023 Green World Shop. ร่วมรักษ์โลกไปกับเรา
+    </div>
+
+    <script>
+        
+        const products = { 
+            '1': { name: 'ถุงผ้า ECO Cotton', price: 89 },
+            '2': { name: 'แปรงสีฟันไม้ไผ่', price: 45 },
+            '3': { name: 'หลอดสแตนเลส (ชุด)', price: 75 },
+            '4': { name: 'ขวดน้ำสเตนเลสเก็บความเย็น', price: 299 },
+            '5': { name: 'สบู่ออร์แกนิก', price: 120 },
+            '6': { name: 'แรปไขผึ้งถนอมอาหาร', price: 150 },
+            '7': { name: 'แก้วกาแฟไม้ไผ่', price: 180 },
+            '8': { name: 'ผ้าเช็ดปากผ้าฝ้าย (ชุด 4 ผืน)', price: 60 },
+            '9': { name: 'แผ่นใยบวบขัดตัวธรรมชาติ', price: 99 },
+            '10': { name: 'สบู่ล้างจานไร้ขยะ', price: 165 },
+            '11': { name: 'ชุดเครื่องครัวไม้ไผ่ 5 ชิ้น', price: 350 },
+            '12': { name: 'สมุดโน้ตกระดาษเมล็ดพันธุ์', price: 95 }
+        };
+
+        const SHIPPING_FEE = 50;
+
+        
+        function renderCartAndSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-items-container');
+            const summaryDiv = document.getElementById('checkout-summary');
+            let grandTotal = 0;
+            let subTotal = 0;
+            
+            container.innerHTML = '';
+            summaryDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="no-items">ตะกร้าสินค้าของคุณว่างเปล่า</div>';
+                document.getElementById('checkout-grand-total').textContent = '0 บาท';
+                
+                document.querySelector('.checkout-form-summary').style.display = 'none';
+                return;
+            }
+            
+            document.querySelector('.checkout-form-summary').style.display = 'flex'; 
+
+            
+            let cartTableHTML = `
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>สินค้า</th>
+                            <th>ราคา</th>
+                            <th>จำนวน</th>
+                            <th>รวม</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            let summaryHTML = '<ul style="list-style: none; padding: 0;">';
+
+            cart.forEach((item, index) => {
+                const productInfo = products[item.id];
+                if (!productInfo) return; 
+
+                const itemTotal = productInfo.price * item.quantity;
+                subTotal += itemTotal;
+
+                
+                cartTableHTML += `
+                    <tr>
+                        <td>${productInfo.name}</td>
+                        <td>${productInfo.price.toLocaleString()} บ.</td>
+                        <td>
+                            <input type="number" value="${item.quantity}" min="1" 
+                                onchange="updateQuantity('${item.id}', this.value)">
+                        </td>
+                        <td class="item-total">${itemTotal.toLocaleString()} บ.</td>
+                        <td>
+                            <button onclick="removeFromCart('${item.id}')" title="ลบสินค้า">
+                                🗑️
+                            </button>
+                        </td>
+                    </tr>
+                `;
+
+                
+                summaryHTML += `
+                    <li style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px;">
+                        <span>${productInfo.name} x ${item.quantity}</span>
+                        <span>${itemTotal.toLocaleString()} บ.</span>
+                    </li>
+                `;
+            });
+            
+            cartTableHTML += '</tbody></table>';
+            container.innerHTML = cartTableHTML;
+            
+            
+            grandTotal = subTotal + SHIPPING_FEE;
+            
+            summaryHTML += `
+                <hr style="border: 0; border-top: 1px dashed #ccc; margin: 10px 0;">
+                <p style="display: flex; justify-content: space-between; font-weight: normal; font-size: 16px;">
+                    <span>รวมราคาสินค้า:</span>
+                    <span>${subTotal.toLocaleString()} บ.</span>
+                </p>
+                <p style="display: flex; justify-content: space-between; font-weight: normal; font-size: 16px;">
+                    <span>ค่าจัดส่ง:</span>
+                    <span>${SHIPPING_FEE.toLocaleString()} บ.</span>
+                </p>
+            `;
+
+            summaryDiv.innerHTML = summaryHTML;
+            document.getElementById('checkout-grand-total').textContent = `${grandTotal.toLocaleString()} บาท`;
+            
+            
+            showPaymentDetails();
+        }
+
+        
+        function updateQuantity(id, quantity) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const index = cart.findIndex(item => item.id === id);
+            
+            let newQuantity = parseInt(quantity);
+
+            if (index > -1) {
+                if (newQuantity <= 0 || isNaN(newQuantity)) {
+                    
+                    removeFromCart(id);
+                } else {
+                    cart[index].quantity = newQuantity;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCartAndSummary();
+                }
+            }
+        }
+        
+        
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCartAndSummary();
+        }
+
+       
+        function showPaymentDetails() {
+            const paymentDetailsBox = document.getElementById('payment-details-box');
+            
+            const selectedMethodElement = document.querySelector('input[name="payment_method"]:checked');
+            const selectedMethod = selectedMethodElement ? selectedMethodElement.value : null;
+
+            let detailsHTML = '';
+            
+            const totalElement = document.getElementById('checkout-grand-total').textContent;
+            
+            
+            if (!selectedMethod || selectedMethod === 'Cash on Delivery (COD)') {
+                
+                paymentDetailsBox.style.display = 'none'; 
+                
+                if (selectedMethod === 'Cash on Delivery (COD)') {
+                    
+                    detailsHTML = `
+                        <h4 style="color: #2e7d32; margin-top: 0;">เก็บเงินปลายทาง</h4>
+                        <p>กรุณาเตรียมเงินสดจำนวน <strong style="color: #4caf50;">${totalElement}</strong> เพื่อชำระกับพนักงานจัดส่ง</p>
+                        <p style="font-size: 14px; color: #777;">(ยอดรวมนี้รวมค่าธรรมเนียมจัดส่งแล้ว)</p>
+                    `;
+                } else {
+                    
+                    detailsHTML = '';
+                }
+
+                
+                paymentDetailsBox.innerHTML = detailsHTML;
+                return;
+            }
+
+            
+            if (selectedMethod === 'QR Code/Transfer') {
+                paymentDetailsBox.style.display = 'block';
+                detailsHTML = `
+                    <h4 style="color: #2e7d32; margin-top: 0;">สแกนเพื่อชำระเงิน</h4>
+                    <div class="qr-code-placeholder">
+                        <p>QR Code จำลอง<br>ยอด: ${totalElement}</p>
+                    </div>
+                    <p style="text-align: center; font-size: 14px;"><strong>ธนาคาร:</strong> Green Bank (GB)</p>
+                    <p style="text-align: center; font-size: 14px;"><strong>ชื่อบัญชี:</strong> Green World Shop Co., Ltd.</p>
+                    <p style="text-align: center; font-size: 14px;"><strong>เลขบัญชี:</strong> 012-345-6789</p>
+                    <p style="color: red; font-size: 12px; margin-top: 10px;">(หมายเหตุ: ยอดเงินจะถูกปรับอัตโนมัติตามยอดรวม)</p>
+                `;
+            } 
+            
+            else if (selectedMethod === 'Debit/Credit Card') {
+                paymentDetailsBox.style.display = 'block';
+                detailsHTML = `
+                    <h4 style="color: #2e7d32; margin-top: 0;">กรอกข้อมูลบัตร</h4>
+                    <input type="text" id="card-number" placeholder="หมายเลขบัตร (16 หลัก)" maxlength="16" pattern="[0-9]{16}" required>
+                    <input type="text" id="card-name" placeholder="ชื่อบนบัตร" required>
+                    <div class="card-input-group">
+                        <input type="text" id="expiry-date" placeholder="วันหมดอายุ (MM/YY)" pattern="(0[1-9]|1[0-2])\\/\\d{2}" maxlength="5" style="flex: 1;" required>
+                        <input type="text" id="cvc" placeholder="CVC (3 หลัก)" maxlength="3" pattern="[0-9]{3}" style="width: 80px;" required>
+                    </div>
+                `;
+            }
+
+            paymentDetailsBox.innerHTML = detailsHTML;
+        }
+
+        
+        function placeOrder() {
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value; 
+            const address = document.getElementById('address').value;
+            const tel = document.getElementById('tel').value;
+            const paymentMethodElement = document.querySelector('input[name="payment_method"]:checked');
+            const paymentMethod = paymentMethodElement ? paymentMethodElement.value : null;
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            
+            if (cart.length === 0) {
+                alert("❌ ตะกร้าสินค้าว่างเปล่า กรุณาเพิ่มสินค้าก่อน");
+                window.location.href = "home.html";
+                return;
+            }
+            if (!name || !email || !address || !tel) {
+                alert("❌ กรุณากรอกข้อมูลที่อยู่จัดส่งให้ครบถ้วน");
+                return;
+            }
+            if (!paymentMethod) {
+                alert("❌ กรุณาเลือกวิธีการชำระเงิน");
+                return;
+            }
+
+            
+            if (paymentMethod === 'Debit/Credit Card') {
+                const cardNumber = document.getElementById('card-number').value;
+                const cardName = document.getElementById('card-name').value;
+                const expiryDate = document.getElementById('expiry-date').value;
+                const cvc = document.getElementById('cvc').value;
+
+                if (!cardNumber || !cardName || !expiryDate || !cvc || cardNumber.length !== 16 || cvc.length !== 3) {
+                    alert("❌ กรุณากรอกข้อมูลบัตรเดบิต/เครดิตให้ถูกต้องและครบถ้วน");
+                    return;
+                }
+            }
+
+            
+            let grandTotal = SHIPPING_FEE; 
+            cart.forEach(item => {
+                grandTotal += products[item.id].price * item.quantity;
+            });
+            
+            
+            const newOrderId = Date.now().toString().slice(-6);
+            const newOrder = {
+                id: newOrderId,
+                date: new Date().toLocaleDateString('th-TH', { 
+                    year: 'numeric', month: 'long', day: 'numeric', 
+                    hour: '2-digit', minute: '2-digit' 
+                }),
+                items: cart.map(item => ({
+                    name: products[item.id].name,
+                    quantity: item.quantity,
+                    price: products[item.id].price
+                })),
+                total: grandTotal,
+                status: 'รอยืนยันการชำระเงิน',
+                shippingAddress: { name, email, address, tel }, 
+                paymentMethod: paymentMethod
+            };
+
+            
+            let orderHistory = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            orderHistory.unshift(newOrder); 
+            localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
+            localStorage.removeItem('cart');
+
+            
+            alert(`✅ สั่งซื้อสำเร็จ! เลขที่คำสั่งซื้อ ${newOrderId} คุณเลือกชำระด้วย: ${paymentMethod}`);
+            window.location.href = "order_history.html";
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartAndSummary();
+            
+            const initialMethod = document.querySelector('input[name="payment_method"][value="QR Code/Transfer"]');
+            if (initialMethod) {
+                initialMethod.checked = true;
+                showPaymentDetails();
+            }
+        });
+    </script>
+</body>
+</html>

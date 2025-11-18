@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดสินค้า - Green World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .product-detail-layout {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .image-col {
+            flex: 1;
+            min-width: 350px;
+            max-width: 40%;
+        }
+        .info-col {
+            flex: 1.5;
+            min-width: 400px;
+        }
+        .product-main-image {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            color: #555; 
+            text-decoration: none; 
+            display: inline-block; 
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        .back-link:hover {
+            color: #2e7d32;
+            text-decoration: underline;
+        }
+        .price-text {
+            color: #4caf50; 
+            font-size: 36px; 
+            font-weight: bold;
+            margin-bottom: 20px; 
+        }
+        .quantity-control {
+            margin-top: 30px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+        }
+        .quantity-control label {
+            font-size: 18px; 
+            font-weight: bold;
+        }
+        .quantity-control input {
+            width: 80px; 
+            text-align: center; 
+            font-size: 18px;
+            border: 1px solid #ccc;
+        }
+        .btn-add-to-cart {
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .image-col, .info-col {
+                min-width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="home.html" class="logo">🌱 Green World Shop</a>
+        <nav>
+            <a href="why_green.html">ทำไมต้องรักษ์โลก?</a>
+            <a href="home.html">หน้าหลัก</a>
+            <a href="cart.html">ตะกร้าสินค้า</a>
+            <a href="order_history.html">ประวัติคำสั่งซื้อ</a>
+            <a href="contact.html">ติดต่อเรา</a>
+            <a href="index.html">ออกจากระบบ</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <a href="home.html" class="back-link">&larr; กลับไปหน้าสินค้าทั้งหมด</a>
+        
+        <div class="product-detail-layout">
+            
+            <div class="image-col">
+                <img class="product-main-image" id="product-image" 
+                     src="" 
+                     alt="Product Image">
+            </div>
+
+            <div class="info-col">
+                
+                <p class="price-text" id="product-price"></p>
+                
+                <h1 id="product-name" style="font-size: 42px; color: #2e7d32; margin-top: 0;"></h1>
+                <p style="font-size: 18px; color: #444;" id="product-description"></p>
+                
+                <div class="quantity-control">
+                    <label for="quantity">จำนวน:</label>
+                    <input type="number" id="quantity" value="1" min="1">
+                    <button class="btn btn-add-to-cart" onclick="addToCart()">
+                        <span style="font-size: 1.2em; vertical-align: middle;">🛒</span> เพิ่มลงตะกร้า
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2023 Green World Shop. ร่วมรักษ์โลกไปกับเรา
+    </div>
+
+    <script>
+        
+        const products = {
+            '1': { 
+                name: 'ถุงผ้า ECO Cotton', 
+                price: 89, 
+                desc: 'ถุงผ้าแคนวาสคุณภาพสูง ผลิตจากฝ้ายธรรมชาติ 100% ทนทาน ซักทำความสะอาดง่าย ดีไซน์สวยงาม เหมาะสำหรับทุกการใช้งาน ช่วยลดการใช้ถุงพลาสติกเพื่อสิ่งแวดล้อมที่ดีกว่า', 
+                img: 'https://i.pinimg.com/736x/ad/26/87/ad26871fb564676d1f1bb0fc3bb2e7c2.jpg' 
+            },
+            '2': { 
+                name: 'แปรงสีฟันไม้ไผ่', 
+                price: 45, 
+                desc: 'แปรงสีฟันที่ย่อยสลายได้ตามธรรมชาติ ลดขยะพลาสติกในห้องน้ำ ขนแปรงนุ่ม เหมาะสำหรับผู้ที่ต้องการเริ่มต้นชีวิตแบบ Zero Waste', 
+                img: 'https://i.pinimg.com/736x/3f/be/2b/3fbe2b382793cf6498239628eb263cad.jpg' 
+            },
+            '3': { 
+                name: 'หลอดสแตนเลส (ชุด)', 
+                price: 75, 
+                desc: 'ชุดหลอดสแตนเลสพร้อมแปรงทำความสะอาดและซองผ้าพกพา ทนทาน ไม่เป็นสนิม ใช้ซ้ำได้ตลอดชีวิต ทดแทนหลอดพลาสติก', 
+                img: 'https://i.pinimg.com/1200x/e5/aa/50/e5aa50acff8e1000e0d3211969033303.jpg' 
+            },
+            '4': { 
+                name: 'ขวดน้ำสเตนเลสเก็บความเย็น', 
+                price: 299, 
+                desc: 'ขวดสแตนเลส Food Grade รักษาความเย็นได้ยาวนาน 12 ชม. ลดการซื้อน้ำขวดพลาสติก และช่วยประหยัดค่าใช้จ่าย', 
+                img: 'https://i.pinimg.com/736x/57/82/9e/57829e29a74fc50884a93864adab2792.jpg' 
+            },
+            '5': { 
+                name: 'สบู่ออร์แกนิก', 
+                price: 120, 
+                desc: 'สบู่ก้อนผลิตจากวัตถุดิบธรรมชาติและน้ำมันออร์แกนิก ปลอดภัยต่อผิวและสิ่งแวดล้อม บรรจุภัณฑ์ไร้พลาสติก', 
+                img: 'https://i.pinimg.com/736x/da/43/67/da436713e81f3ddcb14e13f0572b213b.jpg' 
+            },
+            '6': { 
+                name: 'แรปไขผึ้งถนอมอาหาร', 
+                price: 150, 
+                desc: 'แผ่นไขผึ้ง (Beeswax Wrap) ทดแทนฟิล์มพลาสติก สามารถล้างและนำกลับมาใช้ซ้ำได้หลายครั้ง เป็นมิตรต่ออาหารและโลก', 
+                img: 'https://i.pinimg.com/736x/99/93/ee/9993eea2e92191ce9f23452d9098266d.jpg' 
+            },
+            '7': { 
+                name: 'แก้วกาแฟไม้ไผ่', 
+                price: 180, 
+                desc: 'แก้วกาแฟแบบพกพาผลิตจากเส้นใยไม้ไผ่ น้ำหนักเบา ย่อยสลายได้เมื่อถึงอายุการใช้งาน มีฝาปิดซิลิโคนป้องกันการหก', 
+                img: 'https://i.pinimg.com/1200x/62/ff/76/62ff76ac494bae62222a6e3a0119a8c3.jpg' 
+            },
+            '8': { 
+                name: 'ผ้าเช็ดปากผ้าฝ้าย (ชุด 4 ผืน)', 
+                price: 60, 
+                desc: 'ผ้าเช็ดปากผ้าฝ้าย 100% สำหรับใช้ซ้ำ ลดการใช้กระดาษทิชชู ซักทำความสะอาดง่าย และมีอายุการใช้งานที่ยาวนาน', 
+                img: 'https://i.pinimg.com/1200x/26/7a/db/267adb2c42afddfd868d3936da9edeb7.jpg' 
+            },
+            '9': { 
+                name: 'แผ่นใยบวบขัดตัวธรรมชาติ', 
+                price: 99, 
+                desc: 'ใยบวบธรรมชาติ 100% สำหรับขัดผิว แทนพลาสติกที่สร้างไมโครพลาสติก ย่อยสลายได้ง่ายและช่วยกระตุ้นการไหลเวียนของโลหิต', 
+                img: 'https://img.lazcdn.com/g/p/68db2f4b4520c50ad6cd266e48702864.jpg_720x720q80.jpg_' 
+            },
+            '10': { 
+                name: 'สบู่ล้างจานไร้ขยะ', 
+                price: 165, 
+                desc: 'สบู่ก้อนเข้มข้นสำหรับล้างจานโดยเฉพาะ ลดขยะขวดพลาสติกของน้ำยาล้างจานทั่วไป ทำความสะอาดได้ดีเยี่ยมและอ่อนโยนต่อมือ', 
+                img: 'https://www.replanet.me/wp-content/uploads/2020/12/DishLaundry_Soap-1-768x768.png' 
+            },
+            '11': { 
+                name: 'ชุดเครื่องครัวไม้ไผ่ 5 ชิ้น', 
+                price: 350, 
+                desc: 'ชุดตะหลิว ทัพพี และช้อนผลิตจากไม้ไผ่ธรรมชาติ ทนทาน ปลอดภัย และไม่ทำลายพื้นผิวภาชนะ Non-Stick', 
+                img: 'https://i.pinimg.com/1200x/71/30/11/713011c1a442fde2151d5d657461f6ce.jpg' 
+            },
+            '12': { 
+                name: 'สมุดโน้ตกระดาษเมล็ดพันธุ์', 
+                price: 95, 
+                desc: 'สมุดโน้ตที่เมื่อใช้หมดแล้วสามารถนำไปปลูกลงดินได้ เพราะมีเมล็ดพันธุ์ฝังอยู่ในเนื้อกระดาษ เป็นของขวัญรักษ์โลกที่ไม่สร้างขยะ', 
+                img: 'https://i.pinimg.com/1200x/85/e1/9a/85e19aa72618eb67ea01e9910e673cb9.jpg' 
+            }
+        };
+
+        
+        function loadProductDetails() {
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = products[productId] || products['1']; 
+
+            
+            document.getElementById('product-name').innerText = product.name;
+            document.getElementById('product-price').innerText = product.price.toLocaleString() + ' บาท';
+            document.getElementById('product-description').innerText = product.desc;
+            document.getElementById('product-image').src = product.img;
+            document.getElementById('product-image').alt = product.name;
+            document.title = 'รายละเอียดสินค้า - ' + product.name; 
+        }
+
+       
+        function addToCart() {
+           
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+           
+            const quantityInput = document.getElementById('quantity');
+            const quantity = parseInt(quantityInput.value);
+
+            if (!productId || quantity <= 0) {
+                alert("❌ กรุณาเลือกจำนวนสินค้าที่ถูกต้อง");
+                return;
+            }
+
+           
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+               
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                
+                cart.push({ id: productId, quantity: quantity });
+            }
+
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            
+            const productName = products[productId].name;
+            if (confirm(`✅ เพิ่มสินค้า ${productName} จำนวน ${quantity} ชิ้น ลงในตะกร้าแล้ว!\n\nต้องการไปที่ตะกร้าสินค้าเลยหรือไม่?`)) {
+                window.location.href = "cart.html";
+            }
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติคำสั่งซื้อ - Green World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        h2 { color: #2e7d32; margin-bottom: 20px; } 
+        
+        .order-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 15px;
+        }
+        .order-total-row {
+            font-weight: bold; 
+            color: #2e7d32; 
+            border-top: 1px dashed #ccc; 
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+        .order-status {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #555;
+        }
+        .no-orders {
+            text-align: center;
+            padding: 50px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="home.html" class="logo">🌱 Green World Shop</a>
+        <nav>
+            <a href="why_green.html">ทำไมต้องรักษ์โลก?</a>
+            <a href="home.html">หน้าหลัก</a>
+            <a href="cart.html">ตะกร้าสินค้า</a>
+            <a href="order_history.html">ประวัติคำสั่งซื้อ</a>
+            <a href="contact.html">ติดต่อเรา</a>
+            <a href="index.html">ออกจากระบบ</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h2>📜 ประวัติคำสั่งซื้อทั้งหมด</h2>
+        
+        <div id="orders-list">
+            <div class="no-orders" id="loading-message">กำลังโหลดข้อมูล...</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2023 Green World Shop. ร่วมรักษ์โลกไปกับเรา
+    </div>
+
+    <script>
+        
+        const products = { 
+            '1': { name: 'ถุงผ้า ECO Cotton', price: 89 },
+            '2': { name: 'แปรงสีฟันไม้ไผ่', price: 45 },
+            '3': { name: 'หลอดสแตนเลส (ชุด)', price: 75 },
+            '4': { name: 'ขวดน้ำสเตนเลสเก็บความเย็น', price: 299 },
+            '5': { name: 'สบู่ออร์แกนิก', price: 120 },
+            '6': { name: 'แรปไขผึ้งถนอมอาหาร', price: 150 },
+            '7': { name: 'แก้วกาแฟไม้ไผ่', price: 180 },
+            '8': { name: 'ผ้าเช็ดปากผ้าฝ้าย (ชุด 4 ผืน)', price: 60 },
+            '9': { name: 'แผ่นใยบวบขัดตัวธรรมชาติ', price: 99 },
+            '10': { name: 'สบู่ล้างจานไร้ขยะ', price: 165 },
+            '11': { name: 'ชุดเครื่องครัวไม้ไผ่ 5 ชิ้น', price: 350 },
+            '12': { name: 'สมุดโน้ตกระดาษเมล็ดพันธุ์', price: 95 }
+        };
+
+        const SHIPPING_FEE = 50;
+        
+        
+        function formatThaiDate(dateInput) {
+            try {
+                if (!dateInput) return 'ไม่มีวันที่';
+                
+                const date = new Date(dateInput);
+                
+                if (!isNaN(date.getTime())) {
+                    const options = { day: 'numeric', month: 'short' };
+                    const formattedDate = date.toLocaleDateString('th-TH', options);
+                    const year = date.getFullYear() + 543;
+                    return `${formattedDate} ${year}`;
+                } 
+                
+                else if (typeof dateInput === 'string' && dateInput.includes('พ.ศ.')) {
+                    return dateInput.substring(0, dateInput.indexOf(dateInput.match(/\d{4}/)[0]) + 4);
+                }
+                
+                return 'วันที่ไม่ถูกต้อง';
+
+            } catch (e) {
+                return 'วันที่ไม่ถูกต้อง';
+            }
+        }
+        
+        
+        function loadOrderHistory() {
+            const ordersList = document.getElementById('orders-list');
+            
+            const orders = JSON.parse(localStorage.getItem('orderHistory')) || [];
+            orders.reverse(); 
+
+            document.getElementById('loading-message').style.display = 'none';
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<div class="no-orders">คุณยังไม่มีประวัติคำสั่งซื้อเลย</div>';
+                return;
+            }
+            
+            let ordersHtml = '';
+
+            orders.forEach((order) => { 
+                let itemsHtml = '';
+                let totalItemsPrice = 0;
+                
+                const hasTotalField = order.total !== undefined; 
+                
+                order.items.forEach(item => {
+                    let itemName = `สินค้าไม่พบ (ID: ${item.id || 'N/A'})`; 
+                    let itemPrice = 0;
+                    let quantity = item.quantity || 1;
+
+                    
+                    if (item.name && item.price) {
+                        itemName = item.name;
+                        itemPrice = item.price;
+                    } 
+                    
+                    else if (products[item.id]) {
+                        itemName = products[item.id].name;
+                        itemPrice = products[item.id].price;
+                    }
+
+                    const itemTotal = itemPrice * quantity;
+                    totalItemsPrice += itemTotal;
+                    
+                    itemsHtml += `
+                        <div class="order-item">
+                            <span>${itemName} x ${quantity}</span>
+                            <span>${itemTotal.toLocaleString()} บาท</span>
+                        </div>
+                    `;
+                });
+                
+                
+                const finalGrandTotal = hasTotalField ? order.total : (totalItemsPrice + SHIPPING_FEE);
+                
+                ordersHtml += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span>**คำสั่งซื้อ #${order.id}**</span>
+                            <span>วันที่: ${formatThaiDate(order.date)}</span>
+                        </div>
+                        
+                        ${itemsHtml}
+                        
+                        <div class="order-item">
+                            <span>ค่าจัดส่ง:</span>
+                            <span>${SHIPPING_FEE.toLocaleString()} บาท</span>
+                        </div>
+
+                        <div class="order-item order-total-row">
+                            <span>รวมสุทธิ:</span>
+                            <span>${finalGrandTotal.toLocaleString()} บาท</span>
+                        </div>
+
+                        <div class="order-status">
+                            สถานะ: <span style="font-weight: bold; color: ${order.status === 'รอยืนยันการชำระเงิน' ? '#ff9800' : '#2e7d32'};">${order.status || 'รอยืนยันการชำระเงิน'}</span>
+                            ${order.paymentMethod ? ` | วิธีชำระเงิน: ${order.paymentMethod}` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            ordersList.innerHTML = ordersHtml;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOrderHistory(); 
+        });
+    </script>
+</body>
+</html>

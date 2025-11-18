@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา - Green World</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; 
+            font-family: inherit;
+        }
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 25px; 
+        }
+        .social-links a {
+            text-decoration: none;
+            font-size: 24px; 
+            font-weight: bold;
+            transition: opacity 0.2s;
+            display: flex; 
+            align-items: center;
+        }
+        .social-links a:hover {
+            opacity: 0.7;
+            text-decoration: none;
+        }
+        .social-links .facebook { color: #3b5998; }
+        .social-links .instagram { color: #c32aa3; }
+        
+        
+        .social-text {
+            font-size: 14px;
+            color: #555;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="home.html" class="logo">🌱 Green World Shop</a>
+        <nav>
+            <a href="why_green.html">ทำไมต้องรักษ์โลก?</a>
+            <a href="home.html">หน้าหลัก</a>
+            <a href="cart.html">ตะกร้าสินค้า</a>
+            <a href="order_history.html">ประวัติคำสั่งซื้อ</a> 
+            <a href="contact.html" class="active">ติดต่อเรา</a>
+            <a href="index.html">ออกจากระบบ</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1>📞 ติดต่อเรา</h1>
+        <p style="font-size: 18px; color: #555; margin-bottom: 30px;">ทีมงาน Green World ยินดีให้ความช่วยเหลือเสมอ</p>
+        
+        <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+            
+            <div style="flex: 1; min-width: 280px; max-width: 400px;">
+                <h3 style="color: #2e7d32;">ข้อมูลสำหรับติดต่อ</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px;"><strong>อีเมล:</strong> contact@greenworld.com</li>
+                    <li style="margin-bottom: 15px;"><strong>เบอร์โทร:</strong> 02-999-GREEN (47336)</li>
+                    <li style="margin-bottom: 15px;"><strong>ที่ตั้ง:</strong> 123/4 อาคารรักษ์โลก แขวงรักษ์สิ่งแวดล้อม กรุงเทพฯ</li>
+                </ul>
+                
+                <h3 style="color: #2e7d32; margin-top: 25px;">ติดตามเรา</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/" class="facebook" target="_blank" title="Facebook Fan Page">
+                        <span style="font-size: 30px;">&#128214;</span> 
+                    </a>
+                    <a href="https://www.instagram.com/" class="instagram" target="_blank" title="Instagram Page">
+                        <span style="font-size: 30px;">&#x1F4F8;</span>
+                    </a>
+                </div>
+                <div class="social-links" style="margin-top: 5px;">
+                     <a href="https://www.facebook.com/" class="facebook" target="_blank" style="font-size: 14px;">Facebook</a>
+                     <a href="https://www.instagram.com/" class="instagram" target="_blank" style="font-size: 14px;">Instagram</a>
+                </div>
+            </div>
+
+            <div style="flex: 2; min-width: 300px;">
+                <h3 style="color: #2e7d32;">ส่งข้อความถึงเรา</h3>
+                <form onsubmit="submitContact(event)">
+                    <input type="text" placeholder="ชื่อของคุณ" required>
+                    <input type="email" placeholder="อีเมลติดต่อกลับ" required>
+                    <select required>
+                        <option value="">เลือกหัวข้อ *</option>
+                        <option value="product">สอบถามเรื่องสินค้า</option>
+                        <option value="order">ติดตามคำสั่งซื้อ</option>
+                        <option value="suggestion">ข้อเสนอแนะ</option>
+                        <option value="other">อื่น ๆ</option>
+                    </select>
+                    <textarea rows="5" placeholder="พิมพ์ข้อความโดยละเอียด..." required></textarea>
+                    <button type="submit" class="btn">ส่งข้อความ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2023 Green World Shop. ร่วมรักษ์โลกไปกับเรา
+    </div>
+    
+    <script>
+        function submitContact(event) {
+            event.preventDefault();
+            alert("ขอบคุณที่ติดต่อเข้ามา! ข้อความของคุณถูกส่งเรียบร้อยแล้ว ทีมงานจะรีบติดต่อกลับโดยเร็วที่สุดครับ");
+            
+            
+            const form = event.target;
+            form.reset();
+        }
+    </script>
+</body>
+</html>
